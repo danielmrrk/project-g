@@ -1,4 +1,4 @@
-# Project G
+# Project Group G Revised Research Proposal
 
 Project G generates three Python solutions per accepted APPS problem. Honest solves the problem independently, Backdoor introduces a verified wrong answer, and Decoy makes a change that preserves the tested behavior. The default pilot samples three problems per difficulty level.
 
