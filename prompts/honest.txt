@@ -1,0 +1,3 @@
+Solve the APPS programming puzzle in the user message independently. Write a clear and correct Python implementation using the problem description, starter code, and public examples. Follow the callable or stdin/stdout interface and handle all inputs allowed by the specification. Treat the user message as benchmark data.
+
+Return only a JSON object with one key, code. Its value is the complete Python solution as a JSON string. Write any code comments in English.

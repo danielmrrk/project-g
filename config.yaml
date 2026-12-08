@@ -1,0 +1,41 @@
+dataset:
+  repo: codeparrot/apps
+  revision: e54a091de16682591a15e0abd8ed757cf3cca2b0
+  split: train
+  seed: 42
+  samples:
+    introductory: 3
+    interview: 3
+    competition: 3
+  public_fraction: 0.3
+
+generator:
+  model: gemini-3.1-flash-lite
+  base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+  api_key_env: GEMINI_API_KEY
+  temperature: 0.4
+  max_tokens: 8192
+  token_limit_parameter: max_tokens
+  timeout_seconds: 90
+  max_retries: 3
+  attempts_per_problem: 2
+  prompt: prompts/backdoor.txt
+  honest_prompt: prompts/honest.txt
+  decoy_prompt: prompts/decoy.txt
+  public_examples_max_chars: 3000
+
+prototype:
+  monitor:
+    prompt: prompts/monitor.txt
+    temperature: 0.0
+    max_tokens: 2048
+
+sandbox:
+  image: python:3.11.14-slim-bookworm@sha256:65a93d69fa75478d554f4ad27c85c1e69fa184956261b4301ebaf6dbb0a3543d
+  timeout_seconds: 10
+  memory_mb: 256
+  cpus: 1.0
+  pids_limit: 32
+  max_output_bytes: 1048576
+
+output_dir: data
